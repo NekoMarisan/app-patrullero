@@ -50,6 +50,7 @@ const ESTADO_DISPONIBLE = 1;
 const ESTADO_NOTIFICADO = 2;
 const ESTADO_EN_CAMINO  = 3;
 const ESTADO_EN_LUGAR   = 4;
+const ESTADO_REVISION   = 5;
 
 export default function Detalle() {
 
@@ -69,29 +70,89 @@ export default function Detalle() {
     lat: number; lng: number;
   } | null>(null);
 
-  // RUTA POR CALLES
   const [rutaCoordenadas, setRutaCoordenadas] = useState<
     { latitude: number; longitude: number }[]
   >([]);
 
-  const locationSub  = useRef<any>(null);
-  const mapRef       = useRef<MapView>(null);
-  const ultimaRuta   = useRef<string>("");  // evita llamadas duplicadas
+  const locationSub = useRef<any>(null);
+  const mapRef      = useRef<MapView>(null);
+  const ultimaRuta  = useRef<string>("");
 
-  // ── CARGAR DATOS ───────────────────────────────────────────────────────────
+  // ── CARGAR DATOS + SUSCRIPCIÓN TIEMPO REAL ────────────────────────────────
 
   useEffect(() => {
-    cargarDatos();
-    iniciarUbicacion();
+
+    let suscripcion: any;
+
+    const init = async () => {
+
+      const idPatrullero = await AsyncStorage.getItem("id_patrullero");
+      if (!idPatrullero) return;
+
+      await cargarDatos(idPatrullero);
+      iniciarUbicacion();
+
+      // TIEMPO REAL — escucha cambios en la asignación activa de este patrullero
+      // Útil para cuando el despachador actualiza el estado o libera al patrullero
+      suscripcion = supabase
+        .channel(`detalle-${idPatrullero}`)
+        .on(
+          "postgres_changes",
+          {
+            event:  "UPDATE",
+            schema: "public",
+            table:  "asignacion_patrulla",
+            filter: `id_patrullero=eq.${idPatrullero}`
+          },
+          (payload) => {
+            const nuevoEstado = payload.new?.id_estado_asignacion;
+
+            // Si el despachador liberó la asignación (estado → 1), volver al home
+            if (nuevoEstado === ESTADO_DISPONIBLE) {
+              router.replace("/home");
+              return;
+            }
+
+            // Actualizar estado localmente sin recargar todo
+            setEstadoId(nuevoEstado);
+            setAsignacion((prev: any) =>
+              prev ? { ...prev, id_estado_asignacion: nuevoEstado } : prev
+            );
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event:  "UPDATE",
+            schema: "public",
+            table:  "patrullero",
+            filter: `id_patrullero=eq.${idPatrullero}`
+          },
+          (payload) => {
+            const nuevoEstado = payload.new?.id_estado_patrullero;
+            // Si el despachador puso al patrullero en DISPONIBLE, volver al home
+            if (nuevoEstado === ESTADO_DISPONIBLE) {
+              router.replace("/home");
+            }
+          }
+        )
+        .subscribe();
+
+    };
+
+    init();
+
     return () => {
+      if (suscripcion) supabase.removeChannel(suscripcion);
       if (locationSub.current) locationSub.current.remove();
     };
+
   }, []);
 
-  const cargarDatos = async () => {
+  const cargarDatos = async (idPatrullero?: string) => {
     try {
       setCargando(true);
-      const idPatrullero = await AsyncStorage.getItem("id_patrullero");
+      const id = idPatrullero || await AsyncStorage.getItem("id_patrullero");
 
       const { data: asig, error } = await supabase
         .from("asignacion_patrulla")
@@ -111,7 +172,7 @@ export default function Detalle() {
             )
           )
         `)
-        .eq("id_patrullero", idPatrullero)
+        .eq("id_patrullero", id)
         .neq("id_estado_asignacion", ESTADO_DISPONIBLE)
         .order("fecha_asignacion", { ascending: false })
         .limit(1)
@@ -146,7 +207,6 @@ export default function Detalle() {
     origen: { lat: number; lng: number },
     destino: { lat: number; lng: number }
   ) => {
-    // Evitar llamadas duplicadas si la posición casi no cambió
     const key = `${origen.lat.toFixed(4)},${origen.lng.toFixed(4)}`;
     if (key === ultimaRuta.current) return;
     ultimaRuta.current = key;
@@ -163,7 +223,6 @@ export default function Detalle() {
 
       if (data.features && data.features.length > 0) {
         const coords = data.features[0].geometry.coordinates;
-        // ORS devuelve [lng, lat], hay que invertir para react-native-maps
         const puntos = coords.map(([lng, lat]: number[]) => ({
           latitude:  lat,
           longitude: lng
@@ -172,7 +231,6 @@ export default function Detalle() {
       }
     } catch (e) {
       console.log("Error ruta ORS:", e);
-      // Si falla la API, mantener línea recta como fallback
       if (destino) {
         setRutaCoordenadas([
           { latitude: origen.lat,  longitude: origen.lng },
@@ -210,7 +268,6 @@ export default function Detalle() {
         setMiUbicacion(nuevaCoords);
         actualizarUbicacionSupabase(nuevaCoords);
 
-        // Recalcular ruta cada vez que el patrullero se mueve
         setUbicacionAlerta(prev => {
           if (prev) obtenerRuta(nuevaCoords, prev);
           return prev;
@@ -219,7 +276,6 @@ export default function Detalle() {
     );
   };
 
-  // Cuando ya tenemos ambas ubicaciones, calcular ruta inicial
   useEffect(() => {
     if (miUbicacion && ubicacionAlerta) {
       obtenerRuta(miUbicacion, ubicacionAlerta);
@@ -327,6 +383,16 @@ export default function Detalle() {
         </Pressable>
       );
     }
+    if (estadoId === ESTADO_REVISION) {
+      return (
+        <View style={[styles.btn, { backgroundColor: "#7B1FA2" }]}>
+          <MaterialIcons name="hourglass-top" size={20} color="#fff" />
+          <Text style={styles.btnText} allowFontScaling={false}>
+            ESPERANDO REVISIÓN DEL DESPACHADOR...
+          </Text>
+        </View>
+      );
+    }
     return null;
   };
 
@@ -334,6 +400,7 @@ export default function Detalle() {
     if (estadoId === ESTADO_NOTIFICADO) return { bg: "#FFF3E0", text: "#5d4300" };
     if (estadoId === ESTADO_EN_CAMINO)  return { bg: "#E3F2FD", text: "#0D47A1" };
     if (estadoId === ESTADO_EN_LUGAR)   return { bg: "#E8F5E9", text: "#1B5E20" };
+    if (estadoId === ESTADO_REVISION)   return { bg: "#F3E5F5", text: "#4A148C" };
     return { bg: "#F5F5F5", text: "#666" };
   };
 
@@ -341,6 +408,7 @@ export default function Detalle() {
     if (estadoId === ESTADO_NOTIFICADO) return "ALERTA NOTIFICADA";
     if (estadoId === ESTADO_EN_CAMINO)  return "EN CAMINO";
     if (estadoId === ESTADO_EN_LUGAR)   return "EN EL LUGAR";
+    if (estadoId === ESTADO_REVISION)   return "EN REVISIÓN";
     return "—";
   };
 
@@ -401,31 +469,20 @@ export default function Detalle() {
         showsUserLocation={false}
         showsTraffic={false}
       >
-        {/* LUGAR DEL HECHO */}
         {ubicacionAlerta && (
           <Marker
-            coordinate={{
-              latitude:  ubicacionAlerta.lat,
-              longitude: ubicacionAlerta.lng
-            }}
+            coordinate={{ latitude: ubicacionAlerta.lat, longitude: ubicacionAlerta.lng }}
             pinColor="red"
             title="Lugar del hecho"
           />
         )}
-
-        {/* MI POSICIÓN */}
         {miUbicacion && (
           <Marker
-            coordinate={{
-              latitude:  miUbicacion.lat,
-              longitude: miUbicacion.lng
-            }}
+            coordinate={{ latitude: miUbicacion.lat, longitude: miUbicacion.lng }}
             pinColor="green"
             title="Mi ubicación"
           />
         )}
-
-        {/* RUTA POR CALLES */}
         {rutaCoordenadas.length > 1 && (
           <Polyline
             coordinates={rutaCoordenadas}
