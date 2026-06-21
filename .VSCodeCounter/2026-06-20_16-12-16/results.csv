@@ -1,0 +1,35 @@
+"filename", "language", "JSON with Comments", "JSON", "JavaScript", "TypeScript", "Markdown", "TypeScript JSX", "comment", "blank", "total"
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\.claude\settings.json", "JSON with Comments", 5, 0, 0, 0, 0, 0, 0, 1, 6
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\AGENTS.md", "Markdown", 0, 0, 0, 0, 2, 0, 0, 2, 4
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\CLAUDE.md", "Markdown", 0, 0, 0, 0, 1, 0, 0, 1, 2
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\README.md", "Markdown", 0, 0, 0, 0, 129, 0, 0, 66, 195
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app.config.js", "JavaScript", 0, 0, 84, 0, 0, 0, 1, 1, 86
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\_layout.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 86, 10, 19, 115
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\detalle.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 652, 13, 64, 729
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\home.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 348, 2, 42, 392
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\index.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 32, 0, 16, 48
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\informe.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 423, 19, 86, 528
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\login.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 279, 12, 75, 366
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\components\AlertCard.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 155, 7, 80, 242
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\components\Header.tsx", "TypeScript JSX", 0, 0, 0, 0, 0, 81, 0, 26, 107
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\constants\theme.ts", "TypeScript", 0, 0, 0, 41, 0, 0, 8, 5, 54
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\eas.json", "JSON with Comments", 21, 0, 0, 0, 0, 0, 0, 1, 22
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\eslint.config.js", "JavaScript", 0, 0, 8, 0, 0, 0, 1, 2, 11
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\google-services.json", "JSON", 0, 48, 0, 0, 0, 0, 0, 0, 48
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-color-scheme.ts", "TypeScript", 0, 0, 0, 1, 0, 0, 0, 1, 2
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-color-scheme.web.ts", "TypeScript", 0, 0, 0, 13, 0, 0, 3, 6, 22
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-theme-color.ts", "TypeScript", 0, 0, 0, 14, 0, 0, 4, 4, 22
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\metro.config.js", "JavaScript", 0, 0, 4, 0, 0, 0, 0, 4, 8
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\package-lock.json", "JSON", 0, 14569, 0, 0, 0, 0, 0, 1, 14570
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\package.json", "JSON", 0, 62, 0, 0, 0, 0, 0, 1, 63
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\scripts\reset-project.js", "JavaScript", 0, 0, 89, 0, 0, 0, 10, 14, 113
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\services\supabase.ts", "TypeScript", 0, 0, 0, 8, 0, 0, 0, 2, 10
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\styles\colors.ts", "TypeScript", 0, 0, 0, 9, 0, 0, 0, 5, 14
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\styles\theme.ts", "TypeScript", 0, 0, 0, 32, 0, 0, 0, 26, 58
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-ciudadano\index.ts", "TypeScript", 0, 0, 0, 60, 0, 0, 0, 12, 72
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-patrullero\deno.json", "JSON", 0, 6, 0, 0, 0, 0, 0, 1, 7
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-patrullero\index.ts", "TypeScript", 0, 0, 0, 42, 0, 0, 3, 12, 57
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\validar-acceso\deno.json", "JSON", 0, 6, 0, 0, 0, 0, 0, 1, 7
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\validar-acceso\index.ts", "TypeScript", 0, 0, 0, 85, 0, 0, 2, 20, 107
+"c:\Users\Mari\Documents\ReactProjets\app-patrullero\tsconfig.json", "JSON with Comments", 17, 0, 0, 0, 0, 0, 0, 1, 18
+"Total", "-", 43, 14691, 185, 305, 132, 2056, 95, 598, 18105

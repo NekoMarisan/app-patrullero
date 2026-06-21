@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "323804531108",
+    "project_id": "boton-de-panico-abe20",
+    "storage_bucket": "boton-de-panico-abe20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323804531108:android:78b578e9a5302e06b95931",
+        "android_client_info": {
+          "package_name": "com.nekomari.apppatrullero"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuIEeu2GBmbqehioHqiiCzElZ9lKXKzPc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323804531108:android:c442d85f4828f819b95931",
+        "android_client_info": {
+          "package_name": "com.nekomari.botonanico"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuIEeu2GBmbqehioHqiiCzElZ9lKXKzPc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

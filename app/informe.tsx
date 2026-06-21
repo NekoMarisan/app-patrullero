@@ -7,7 +7,6 @@ import {
   Text,
   TextInput,
   View,
-  FlatList
 } from "react-native";
 
 import { useState } from "react";
@@ -168,7 +167,6 @@ export default function Informe() {
               }
 
               // 2. INSERTAR REPORTE
-
               const { error: errorReporte } = await supabase
                 .from("reporte_alerta")
                 .insert([{
@@ -185,6 +183,14 @@ export default function Informe() {
                 return;
               }
 
+              // ✅ AGREGAR AQUÍ
+              await supabase.from("log_actividad").insert([{
+                id_oficial: Number(idPatrullero),
+                id_alerta:  Number(id_alerta),
+                accion:     "INFORME",
+                descripcion: `Patrullero envió informe de atención — Caso: ${codigo || id_alerta}`,
+              }]);
+
               // 3. ASIGNACIÓN → REVISION (5)
               // El despachador es quien libera al patrullero
 
@@ -196,13 +202,26 @@ export default function Informe() {
               if (errorAsig) console.log("Error asignacion:", JSON.stringify(errorAsig));
 
               // 4. PATRULLERO → REVISION (5)
-
               const { error: errorPat } = await supabase
                 .from("patrullero")
                 .update({ id_estado_patrullero: ESTADO_REVISION })
                 .eq("id_patrullero", Number(idPatrullero));
 
               if (errorPat) console.log("Error patrullero:", JSON.stringify(errorPat));
+
+              // ✅ AQUÍ
+              const { data: pat } = await supabase
+                .from("patrullero")
+                .select("id_oficial")
+                .eq("id_patrullero", Number(idPatrullero))
+                .single();
+
+              await supabase.from("log_actividad").insert([{
+                id_oficial:  pat?.id_oficial,
+                id_alerta:   Number(id_alerta),
+                accion:      "INFORME",
+                descripcion: `Patrullero envió informe de atención — Caso: ${codigo || id_alerta}`,
+              }]);
 
               Alert.alert(
                 "Informe enviado",

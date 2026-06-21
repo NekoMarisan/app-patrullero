@@ -1,0 +1,76 @@
+Date : 2026-06-20 16:12:16
+Directory : c:\Users\Mari\Documents\ReactProjets\app-patrullero
+Total : 33 files,  17412 codes, 95 comments, 598 blanks, all 18105 lines
+
+Languages
++--------------------+------------+------------+------------+------------+------------+
+| language           | files      | code       | comment    | blank      | total      |
++--------------------+------------+------------+------------+------------+------------+
+| JSON               |          5 |     14,691 |          0 |          4 |     14,695 |
+| TypeScript JSX     |          8 |      2,056 |         63 |        408 |      2,527 |
+| TypeScript         |         10 |        305 |         20 |         93 |        418 |
+| JavaScript         |          4 |        185 |         12 |         21 |        218 |
+| Markdown           |          3 |        132 |          0 |         69 |        201 |
+| JSON with Comments |          3 |         43 |          0 |          3 |         46 |
++--------------------+------------+------------+------------+------------+------------+
+
+Directories
++-------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                  | files      | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                     |         33 |     17,412 |         95 |        598 |     18,105 |
+| . (Files)                                                                                             |         11 |     14,945 |          2 |         80 |     15,027 |
+| .claude                                                                                               |          1 |          5 |          0 |          1 |          6 |
+| app                                                                                                   |          6 |      1,820 |         56 |        302 |      2,178 |
+| components                                                                                            |          2 |        236 |          7 |        106 |        349 |
+| constants                                                                                             |          1 |         41 |          8 |          5 |         54 |
+| hooks                                                                                                 |          3 |         28 |          7 |         11 |         46 |
+| scripts                                                                                               |          1 |         89 |         10 |         14 |        113 |
+| services                                                                                              |          1 |          8 |          0 |          2 |         10 |
+| styles                                                                                                |          2 |         41 |          0 |         31 |         72 |
+| supabase                                                                                              |          5 |        199 |          5 |         46 |        250 |
+| supabase\functions                                                                                    |          5 |        199 |          5 |         46 |        250 |
+| supabase\functions\notificar-ciudadano                                                                |          1 |         60 |          0 |         12 |         72 |
+| supabase\functions\notificar-patrullero                                                               |          2 |         48 |          3 |         13 |         64 |
+| supabase\functions\validar-acceso                                                                     |          2 |         91 |          2 |         21 |        114 |
++-------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| filename                                                                                              | language           | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\.claude\settings.json                             | JSON with Comments |          5 |          0 |          1 |          6 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\AGENTS.md                                         | Markdown           |          2 |          0 |          2 |          4 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\CLAUDE.md                                         | Markdown           |          1 |          0 |          1 |          2 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\README.md                                         | Markdown           |        129 |          0 |         66 |        195 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app.config.js                                     | JavaScript         |         84 |          1 |          1 |         86 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\_layout.tsx                                   | TypeScript JSX     |         86 |         10 |         19 |        115 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\detalle.tsx                                   | TypeScript JSX     |        652 |         13 |         64 |        729 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\home.tsx                                      | TypeScript JSX     |        348 |          2 |         42 |        392 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\index.tsx                                     | TypeScript JSX     |         32 |          0 |         16 |         48 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\informe.tsx                                   | TypeScript JSX     |        423 |         19 |         86 |        528 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\app\login.tsx                                     | TypeScript JSX     |        279 |         12 |         75 |        366 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\components\AlertCard.tsx                          | TypeScript JSX     |        155 |          7 |         80 |        242 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\components\Header.tsx                             | TypeScript JSX     |         81 |          0 |         26 |        107 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\constants\theme.ts                                | TypeScript         |         41 |          8 |          5 |         54 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\eas.json                                          | JSON with Comments |         21 |          0 |          1 |         22 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\eslint.config.js                                  | JavaScript         |          8 |          1 |          2 |         11 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\google-services.json                              | JSON               |         48 |          0 |          0 |         48 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-color-scheme.ts                         | TypeScript         |          1 |          0 |          1 |          2 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-color-scheme.web.ts                     | TypeScript         |         13 |          3 |          6 |         22 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\hooks\use-theme-color.ts                          | TypeScript         |         14 |          4 |          4 |         22 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\metro.config.js                                   | JavaScript         |          4 |          0 |          4 |          8 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\package-lock.json                                 | JSON               |     14,569 |          0 |          1 |     14,570 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\package.json                                      | JSON               |         62 |          0 |          1 |         63 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\scripts\reset-project.js                          | JavaScript         |         89 |         10 |         14 |        113 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\services\supabase.ts                              | TypeScript         |          8 |          0 |          2 |         10 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\styles\colors.ts                                  | TypeScript         |          9 |          0 |          5 |         14 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\styles\theme.ts                                   | TypeScript         |         32 |          0 |         26 |         58 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-ciudadano\index.ts   | TypeScript         |         60 |          0 |         12 |         72 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-patrullero\deno.json | JSON               |          6 |          0 |          1 |          7 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\notificar-patrullero\index.ts  | TypeScript         |         42 |          3 |         12 |         57 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\validar-acceso\deno.json       | JSON               |          6 |          0 |          1 |          7 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\supabase\functions\validar-acceso\index.ts        | TypeScript         |         85 |          2 |         20 |        107 |
+| c:\Users\Mari\Documents\ReactProjets\app-patrullero\tsconfig.json                                     | JSON with Comments |         17 |          0 |          1 |         18 |
+| Total                                                                                                 |                    |     17,412 |         95 |        598 |     18,105 |
++-------------------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+
